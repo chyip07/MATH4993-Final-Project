@@ -1,41 +1,29 @@
-# MATH4993 Final Project
+# Which Way Is Home?
 
-Repository for the MATH4993 final project at HKUST.
+This HKUST MATH 4993 final project examines how two sensory nerve treatments affect the direction pigeons take after release. We analyse 108 vanishing bearings from Gagliardo et al. (2008). Each bearing records the direction in which a bird disappeared from view, with 0° pointing toward home.
 
-## Proposal website
+| Treatment group | Recorded bearings | Within 45° of home |
+| --- | ---: | ---: |
+| Control (C) | 41 | 28 (68%) |
+| Olfactory nerves cut (ON) | 27 | 7 (26%) |
+| Ophthalmic branch of the trigeminal nerve cut (V1) | 40 | 29 (73%) |
 
-[Open the deployed website](https://109.123.229.242/math4993/).
-The [website source](sites/project-directions/) includes English and Traditional
-Chinese views (English by default), data graphics, an eight-slide presentation,
-and suggested three-person work plans for all five proposals. Meeting notes
-are saved in the visitor's browser and can be exported with the selected plan.
+We fit a von Mises distribution to each group to estimate its mean direction and concentration. A permutation test found that the ON bearings differed from both control and V1. We detected no difference between control and V1. The dataset pools release sites and has no site labels, so these comparisons describe the pooled observations.
 
-The website is the proposal-stage presentation. For the subsequent wind
-autocorrelation finding and revised scope assessment, use the diagnostic below
-and the updated dataset shortlist.
+## Project files
 
-## Wind dependence diagnostic
+- [Final presentation (PowerPoint)](presentation/MATH4993_final_ppt_public.pptx)
+- [Pigeon bearings (CSV)](data/candidates/02_homing_pigeons.csv)
+- [Final R analysis (TXT)](scripts/pigeons_vonmises_analysis_final.txt)
+- [Course project brief (PDF)](Final_Project.pdf)
 
-The first dataset has strong serial dependence even after fitting the proposed
-direction-only Gamma model. Read the
-[findings, methods and project implications](analysis/wind_autocorrelation.md).
+## Reproduce the analysis
 
-Reproduce the diagnostic using base R:
-
-```sh
-Rscript scripts/check_wind_autocorrelation.R
-```
-
-## Dataset shortlist
-
-Five downloaded alternatives, selection rationale, suggested models, data dictionaries,
-and limitations are in [data/candidates/README.md](data/candidates/README.md).
-
-The five numbered CSVs are ready to read in R or Python. The original source files
-and documentation are retained under `data/candidates/raw/`.
-
-Rebuild and validate the CSV exports from the project root:
+Install the R packages once, then run the script from the repository root.
 
 ```sh
-Rscript scripts/prepare_candidate_data.R
+Rscript -e 'install.packages(c("circular", "jsonlite"), repos = "https://cloud.r-project.org")'
+Rscript scripts/pigeons_vonmises_analysis_final.txt
 ```
+
+The script loads the bearings directly from the `circular` package. It writes a two-column copy of the observations to `02_homing_pigeons.csv`, saves the numerical results in `results.json`, and generates eight PNG figures in `fig/`.
